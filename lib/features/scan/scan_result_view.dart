@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
@@ -8,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart' hide Trans;
 
 import '../../app/routes.dart';
+import '../../core/utils/photo_picker.dart';
 import '../../app/session_controller.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text.dart';
@@ -83,8 +83,8 @@ class _ScanResultViewState extends State<ScanResultView> {
   Future<void> _dispose() async {
     final scan = _scan;
     if (scan == null || _disposing) return;
-    final path = await Get.toNamed(Routes.camera, arguments: {'hint': 'scan.disposeHint'.tr()});
-    if (path is! String || !mounted) return;
+    final path = await takePhoto(hint: 'scan.disposeHint'.tr());
+    if (path == null || !mounted) return;
     setState(() {
       _disposing = true;
       _disposalFeedback = null;
@@ -184,7 +184,7 @@ class _ScanResultViewState extends State<ScanResultView> {
               aspectRatio: 4 / 3.4,
               child: Stack(fit: StackFit.expand, children: [
                 if (_path != null)
-                  Image.file(File(_path!), fit: BoxFit.cover, cacheWidth: 900, gaplessPlayback: true)
+                  LocalPhoto(_path!, cacheWidth: 900)
                 else
                   StoragePhoto(bucket: Bucket.scans, path: scan?.imagePath),
                 if (scan == null && _error == null) const ScanningOverlay(),
@@ -220,8 +220,8 @@ class _ScanResultViewState extends State<ScanResultView> {
                         label: 'scan.scanAnother'.tr(),
                         icon: CupertinoIcons.camera_fill,
                         onPressed: () async {
-                          final path = await Get.toNamed(Routes.camera);
-                          if (path is String) Get.offNamed(Routes.scanResult, arguments: {'path': path}, preventDuplicates: false);
+                          final path = await takePhoto();
+                          if (path != null) Get.offNamed(Routes.scanResult, arguments: {'path': path}, preventDuplicates: false);
                         },
                       ),
                       const SizedBox(height: 8),

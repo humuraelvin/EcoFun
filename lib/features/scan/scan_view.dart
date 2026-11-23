@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart' hide Trans;
 
 import '../../app/routes.dart';
+import '../../core/utils/photo_picker.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text.dart';
 import '../../core/utils/format.dart';
@@ -42,8 +43,8 @@ class ScanController extends GetxController {
 }
 
 Future<void> startScan() async {
-  final path = await Get.toNamed(Routes.camera);
-  if (path is String) {
+  final path = await takePhoto();
+  if (path != null) {
     await Get.toNamed(Routes.scanResult, arguments: {'path': path});
     if (Get.isRegistered<ScanController>()) Get.find<ScanController>().load();
   }

@@ -1,4 +1,3 @@
-import 'dart:io';
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
@@ -7,10 +6,12 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart' hide Trans;
 
 import '../../app/routes.dart';
+import '../../core/utils/photo_picker.dart';
 import '../../app/session_controller.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text.dart';
 import '../../core/utils/image_utils.dart';
+import '../../core/widgets/photos.dart';
 import '../../core/widgets/buttons.dart';
 import '../../core/widgets/cards.dart';
 import '../../core/widgets/fields.dart';
@@ -54,8 +55,8 @@ class _MissionViewState extends State<MissionView> {
   }
 
   Future<void> _takePhoto(Mission m) async {
-    final path = await Get.toNamed(Routes.camera, arguments: {'hint': 'mission.cameraHint'.tr()});
-    if (path is! String) return;
+    final path = await takePhoto(hint: 'mission.cameraHint'.tr());
+    if (path == null) return;
     setState(() {
       _photoPath = path;
       _photo = null;
@@ -194,7 +195,7 @@ class _MissionViewState extends State<MissionView> {
                       ),
                     ])
                   : Stack(fit: StackFit.expand, children: [
-                      Image.file(File(_photoPath!), fit: BoxFit.cover, cacheWidth: 900, gaplessPlayback: true),
+                      LocalPhoto(_photoPath!, cacheWidth: 900),
                       if (_scanning) const ScanningOverlay(),
                       Positioned(
                         right: 10,

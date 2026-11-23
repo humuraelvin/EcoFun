@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -10,7 +11,8 @@ abstract final class AuthRepository {
   static String get _webClientId => dotenv.env['GOOGLE_WEB_CLIENT_ID']?.trim() ?? '';
   static String get _iosClientId => dotenv.env['GOOGLE_IOS_CLIENT_ID']?.trim() ?? '';
 
-  static bool get googleEnabled => _webClientId.isNotEmpty;
+  // Google's web sign-in needs its own button flow; the web app uses email sign-in.
+  static bool get googleEnabled => !kIsWeb && _webClientId.isNotEmpty;
 
   static Future<void> signIn(String email, String password) async {
     await supa.auth.signInWithPassword(email: email.trim().toLowerCase(), password: password);

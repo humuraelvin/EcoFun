@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart' hide Trans;
@@ -19,7 +20,8 @@ abstract final class UpdateChecker {
   static bool _checked = false;
 
   static Future<void> check({bool force = false}) async {
-    if (!Platform.isAndroid || (_checked && !force)) return;
+    // The web app (iPhone) is always the newest version; only the Android APK needs updating.
+    if (kIsWeb || !Platform.isAndroid || (_checked && !force)) return;
     _checked = true;
     try {
       final info = await PackageInfo.fromPlatform();

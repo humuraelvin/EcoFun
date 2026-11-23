@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart' hide Trans;
@@ -41,13 +42,22 @@ Future<String?> pickPhoto(BuildContext context, {String? hint}) async {
       ),
     ),
   );
-  if (choice == 'camera') {
-    final path = await Get.toNamed(Routes.camera, arguments: hint == null ? null : {'hint': hint});
-    return path is String ? path : null;
-  }
+  if (choice == 'camera') return takePhoto(hint: hint);
   if (choice == 'gallery') {
     final file = await ImagePicker().pickImage(source: ImageSource.gallery, maxWidth: 1600, maxHeight: 1600, imageQuality: 88);
     return file?.path;
   }
   return null;
+}
+
+/// Takes a photo and returns its local path (a blob: URL in the browser).
+/// Phones use EcoFun's own camera screen; the iPhone web app opens the phone's camera through Safari,
+/// which is faster and more reliable there than a live camera preview in a web page.
+Future<String?> takePhoto({String? hint}) async {
+  if (kIsWeb) {
+    final file = await ImagePicker().pickImage(source: ImageSource.camera, maxWidth: 1600, maxHeight: 1600, imageQuality: 88);
+    return file?.path;
+  }
+  final path = await Get.toNamed(Routes.camera, arguments: hint == null ? null : {'hint': hint});
+  return path is String ? path : null;
 }

@@ -1,4 +1,3 @@
-import 'dart:io';
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
@@ -10,6 +9,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text.dart';
 import '../../core/utils/image_utils.dart';
 import '../../core/utils/photo_picker.dart';
+import '../../core/widgets/photos.dart';
 import '../../core/widgets/buttons.dart';
 import '../../core/widgets/emoji_burst.dart';
 import '../../core/widgets/fields.dart';
@@ -142,7 +142,7 @@ class _ComposeViewState extends State<ComposeView> {
                           child: Text('community.addPhotoHint'.tr(), textAlign: TextAlign.center, style: AppText.footnote.c(c.secondaryLabel)),
                         ),
                       ])
-                    : Image.file(File(_path!), fit: BoxFit.cover, cacheWidth: 1000),
+                    : LocalPhoto(_path!, cacheWidth: 1000),
               ),
             ),
           ),

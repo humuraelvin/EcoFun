@@ -91,3 +91,19 @@ offline caches for the home screen and news.
    https://github.com/humuraelvin/EcoFun/releases/latest/download/EcoFun.apk. Installed apps then show "Update available".
 3. Releases must be signed with the EcoFun key (`android/key.properties` + `android/app/ecofun-release.jks`,
    both git-ignored). Keep a backup of that key — without it, existing installs can't be updated.
+
+## Publishing the iPhone (web) version
+
+The iPhone version is the Flutter web build, hosted on GitHub Pages at https://humuraelvin.github.io/EcoFun/
+(iPhone users add it to their Home Screen from Safari). Publish it after every release:
+
+```bash
+bash scripts/publish-web.sh
+```
+
+The script builds with `--base-href /EcoFun/` and force-pushes `build/web` to the `gh-pages` branch, which GitHub
+Pages serves. Web-specific behaviour:
+- Photos: `takePhoto()` (`lib/core/utils/photo_picker.dart`) opens Safari's camera instead of the in-app camera
+  screen, and `ImageUtils` resizes photos on a canvas (`lib/core/utils/web/web_image.dart`).
+- Google sign-in is hidden on the web (email sign-in only); the APK update prompt is skipped.
+- `web/index.html` holds the loading screen and the "Add to Home Screen" guide shown in iPhone Safari.

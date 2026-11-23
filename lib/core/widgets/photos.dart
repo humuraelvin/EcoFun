@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
@@ -132,4 +135,17 @@ class Avatar extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A photo just taken or picked on this device (a file path, or a blob: URL in the browser).
+class LocalPhoto extends StatelessWidget {
+  const LocalPhoto(this.path, {super.key, this.fit = BoxFit.cover, this.cacheWidth});
+  final String path;
+  final BoxFit fit;
+  final int? cacheWidth;
+
+  @override
+  Widget build(BuildContext context) => kIsWeb
+      ? Image.network(path, fit: fit, gaplessPlayback: true)
+      : Image.file(File(path), fit: fit, cacheWidth: cacheWidth, gaplessPlayback: true);
 }

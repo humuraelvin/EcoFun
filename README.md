@@ -12,6 +12,9 @@ Learn, act and earn points for caring for the environment — in **Kinyarwanda**
 <a href="https://github.com/humuraelvin/EcoFun/releases/latest/download/EcoFun.apk">
   <img src="https://img.shields.io/badge/Download%20for%20Android-EcoFun.apk-0C9F5C?style=for-the-badge&logo=android&logoColor=white" alt="Download EcoFun for Android">
 </a>
+<a href="https://humuraelvin.github.io/EcoFun/">
+  <img src="https://img.shields.io/badge/Open%20on%20iPhone-Add%20to%20Home%20Screen-0B3D2A?style=for-the-badge&logo=apple&logoColor=white" alt="Open EcoFun on iPhone">
+</a>
 
 [Latest release](https://github.com/humuraelvin/EcoFun/releases/latest) · Free · No ads
 
@@ -21,9 +24,12 @@ Learn, act and earn points for caring for the environment — in **Kinyarwanda**
 
 ## Download
 
-| Scan with your Android phone | Or open this link on your phone |
-|:---:|:---|
-| <img src="docs/ecofun-android-qr.png" width="220" alt="QR code to download EcoFun"> | **https://github.com/humuraelvin/EcoFun/releases/latest/download/EcoFun.apk**<br><br>The link always gives you the newest version. |
+| 🤖 Android | 🍎 iPhone |
+|:---:|:---:|
+| <img src="docs/ecofun-android-qr.png" width="220" alt="QR code to download EcoFun for Android"> | <img src="docs/ecofun-iphone-qr.png" width="220" alt="QR code to open EcoFun on iPhone"> |
+| **[Download EcoFun.apk](https://github.com/humuraelvin/EcoFun/releases/latest/download/EcoFun.apk)**<br><sub>github.com/humuraelvin/EcoFun/releases/latest/download/EcoFun.apk</sub> | **[Open EcoFun](https://humuraelvin.github.io/EcoFun/)**<br><sub>humuraelvin.github.io/EcoFun</sub> |
+
+Both links are permanent and always give you the newest version. It's the same account on both: sign in on Android and iPhone with the same email.
 
 ### Install on Android (2 minutes)
 
@@ -42,9 +48,23 @@ Learn, act and earn points for caring for the environment — in **Kinyarwanda**
 
 Works on Android 7.0 and newer, including low-cost phones with 2 GB of RAM. Size: about 40 MB.
 
-### iPhone
+### Install on iPhone (1 minute)
 
-📱 **The iPhone version is coming soon.** We are working on it — star this repository to be notified when it's ready.
+EcoFun for iPhone installs straight from Safari — no App Store, no cost.
+
+1. **Open the link in Safari** — scan the iPhone QR code with the Camera app, or open **https://humuraelvin.github.io/EcoFun/**. (Use **Safari**: other browsers can't add apps to the Home Screen.)
+2. **Tap Share** — the square with an arrow pointing up, at the bottom of Safari (at the top on iPad).
+3. **Choose "Add to Home Screen"** — scroll down the list if you don't see it. Leave the name as **EcoFun** and tap **Add**.
+4. **Open EcoFun from your Home Screen** — it opens full-screen with its own icon, like any other app.
+5. **Choose your language** — *Ikinyarwanda* or *English*.
+
+> [!TIP]
+> EcoFun shows these steps itself the first time you open the link in Safari.
+> When the camera asks for permission (to scan waste), tap **Allow**.
+
+**Updating:** nothing to do — the iPhone version updates itself; you always get the newest EcoFun when you open it.
+
+Works on iPhone and iPad with iOS 16.4 or newer. Also works in any browser on a computer.
 
 ---
 
