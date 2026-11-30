@@ -14,6 +14,7 @@ import '../../core/theme/app_text.dart';
 import '../../core/widgets/buttons.dart';
 import '../../core/widgets/fields.dart';
 import '../../core/widgets/pressable.dart';
+import '../../core/widgets/spam_hint.dart';
 import '../../core/widgets/toast.dart';
 import '../../data/auth_repository.dart';
 import '../../data/supa.dart';
@@ -392,7 +393,9 @@ class _LoginViewState extends State<LoginView> {
             textAlign: TextAlign.center,
             style: AppText.callout.c(c.secondaryLabel),
           ),
-          const SizedBox(height: 22),
+          const SizedBox(height: 14),
+          const SpamHint(),
+          const SizedBox(height: 16),
           AppTextField(
             key: const ValueKey('code'),
             controller: _code,

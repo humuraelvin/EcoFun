@@ -81,7 +81,7 @@
     "verify": "Verify and continue",
     "confirmedSignIn": "I confirmed — sign me in",
     "resend": "Resend email",
-    "resent": "Email sent again.",
+    "resent": "Email sent again. Check your Spam folder too.",
     "back": "Back",
     "resetTitle": "Reset password",
     "resetIntro": "Enter your account email. We'll send you a code to set a new password.",
@@ -95,7 +95,8 @@
     "termsTail": ". Your email is never shown to other members.",
     "agreeLead": "I have read and agree to the ",
     "agreeTail": ".",
-    "mustAgree": "Please agree to the Terms of Use and Privacy Policy to create your account."
+    "mustAgree": "Please agree to the Terms of Use and Privacy Policy to create your account.",
+    "spamHint": "Can't find the email? Check your Spam or Junk folder too, and mark it “Not spam” so the next ones arrive in your inbox."
   },
   "home": {
     "goodMorning": "Good morning",

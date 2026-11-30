@@ -81,7 +81,7 @@
     "verify": "Emeza ukomeze",
     "confirmedSignIn": "Narabyemeje — ninjire",
     "resend": "Ongera wohereze imeyili",
-    "resent": "Imeyili yongeye koherezwa.",
+    "resent": "Imeyili yongeye koherezwa. Reba no muri Spam.",
     "back": "Subira inyuma",
     "resetTitle": "Hindura ijambo ry'ibanga",
     "resetIntro": "Andika imeyili ya konti yawe. Turakoherereza kode yo gushyiraho ijambo ry'ibanga rishya.",
@@ -95,7 +95,8 @@
     "termsTail": ". Imeyili yawe ntigaragazwa abandi banyamuryango.",
     "agreeLead": "Nasomye kandi nemera ",
     "agreeTail": ".",
-    "mustAgree": "Emera Amabwiriza y'Imikoreshereze na Politiki y'Ibanga kugira ngo ufungure konti."
+    "mustAgree": "Emera Amabwiriza y'Imikoreshereze na Politiki y'Ibanga kugira ngo ufungure konti.",
+    "spamHint": "Ntubona imeyili? Reba no mu bubiko bwa Spam cyangwa Junk, maze uyemeze nka “Not spam” kugira ngo izindi zizajye zigera mu bubiko busanzwe."
   },
   "home": {
     "goodMorning": "Mwaramutse",

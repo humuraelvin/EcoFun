@@ -10,6 +10,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text.dart';
 import '../../core/widgets/buttons.dart';
 import '../../core/widgets/fields.dart';
+import '../../core/widgets/spam_hint.dart';
 import '../../core/widgets/toast.dart';
 import '../../data/auth_repository.dart';
 import '../../data/supa.dart';
@@ -89,6 +90,7 @@ class _ResetPasswordViewState extends State<ResetPasswordView> {
               textAlign: TextAlign.center,
               style: AppText.callout.c(c.secondaryLabel),
             ),
+            if (_sent) ...[const SizedBox(height: 14), const SpamHint()],
             const SizedBox(height: 22),
             AppTextField(
               key: const ValueKey('email'),
